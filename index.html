@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sri Krishna Polytechnic College Attendance Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">Sri Krishna Polytechnic College</div>
+    <h1>Department of Automobile Engineering</h1>
+    <p>Student attendance portal with face signup, face match, live location, and 30-day report export.</p>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel switcher">
+      <button id="showAttendanceBtn" class="switch-btn active" type="button">Sign In</button>
+      <button id="showSignupBtn" class="switch-btn" type="button">Sign Up</button>
+      <button id="exportBtn" class="switch-btn ghost" type="button">Download Day Attendance</button>
+      <button id="pdfBtn" class="switch-btn ghost" type="button">Monthly Attendance</button>
+    </section>
+
+    <section id="attendancePanel" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Student Sign In</p>
+          <h2>Student Attendance Submission</h2>
+          <p class="helper-text">Enter register number, capture location, open camera, match saved face, then submit attendance.</p>
+        </div>
+      </div>
+
+      <form id="attendanceForm" class="stack-form">
+        <label for="attendanceRegisterNumber">Register Number</label>
+        <input id="attendanceRegisterNumber" name="attendanceRegisterNumber" type="text" placeholder="Enter register number" required>
+
+        <div class="actions">
+          <button id="getLocationBtn" type="button">Get Location</button>
+          <button id="openCameraBtn" type="button">Open Camera</button>
+          <button id="captureBtn" type="button">Capture And Match Face</button>
+          <button type="submit">Submit Attendance</button>
+        </div>
+      </form>
+
+      <p id="attendanceMessage" class="message" aria-live="polite"></p>
+
+      <article id="confirmationCard" class="confirmation-card hidden">
+        <span>Attendance Confirmed</span>
+        <strong id="confirmationName">-</strong>
+        <p id="confirmationMeta">-</p>
+        <img id="confirmationFace" alt="Confirmed student face">
+      </article>
+
+      <div class="status-grid">
+        <article class="status-card">
+          <span>Student Name</span>
+          <strong id="attendanceStudentName">-</strong>
+        </article>
+        <article class="status-card">
+          <span>Register Number</span>
+          <strong id="attendanceStudentNumber">-</strong>
+        </article>
+        <article class="status-card">
+          <span>Latitude</span>
+          <strong id="latitudeText">-</strong>
+        </article>
+        <article class="status-card">
+          <span>Longitude</span>
+          <strong id="longitudeText">-</strong>
+        </article>
+        <article class="status-card">
+          <span>Place Name</span>
+          <strong id="placeNameText">-</strong>
+        </article>
+        <article class="status-card">
+          <span>Face Match</span>
+          <strong id="faceMatchText">Not checked</strong>
+        </article>
+      </div>
+
+      <section class="camera-shell">
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <canvas id="captureCanvas" class="hidden"></canvas>
+        <div class="camera-actions">
+          <button id="closeCameraBtn" type="button" class="ghost-btn">Close Camera</button>
+        </div>
+      </section>
+
+      <section class="preview-shell">
+        <h3>Attendance Face Preview</h3>
+        <img id="facePreview" alt="Captured face preview">
+      </section>
+
+      <section class="history-shell">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Attendance Records</p>
+            <h3>Submitted Attendance Details</h3>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Register Number</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Place Name</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="signupPanel" class="panel hidden">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Student Registration</p>
+          <h2>Sign Up Student</h2>
+          <p class="helper-text">A student must capture and save their face during signup. That saved face is used later for attendance matching.</p>
+        </div>
+      </div>
+
+      <form id="signupForm" class="stack-form">
+        <label for="signupName">Student Name</label>
+        <input id="signupName" name="signupName" type="text" placeholder="Enter student name" required>
+
+        <label for="signupRegisterNumber">Register Number</label>
+        <input id="signupRegisterNumber" name="signupRegisterNumber" type="text" placeholder="Enter register number" required>
+
+        <label for="signupDob">Date Of Birth</label>
+        <input id="signupDob" name="signupDob" type="date" required>
+
+        <div class="actions">
+          <button id="signupOpenCameraBtn" type="button">Open Signup Camera</button>
+          <button id="signupCaptureBtn" type="button">Capture Signup Face</button>
+          <button type="submit">Save Student</button>
+        </div>
+      </form>
+
+      <p id="signupMessage" class="message" aria-live="polite"></p>
+
+      <div class="status-grid">
+        <article class="status-card">
+          <span>Signup Face Status</span>
+          <strong id="signupFaceStatus">Not captured</strong>
+        </article>
+      </div>
+
+      <section class="camera-shell">
+        <video id="signupCameraPreview" autoplay playsinline muted></video>
+        <canvas id="signupCaptureCanvas" class="hidden"></canvas>
+        <div class="camera-actions">
+          <button id="signupCloseCameraBtn" type="button" class="ghost-btn">Close Signup Camera</button>
+        </div>
+      </section>
+
+      <section class="preview-shell">
+        <h3>Signup Face Preview</h3>
+        <img id="signupFacePreview" alt="Signup face preview">
+      </section>
+
+      <section class="registered-shell">
+        <h3>Registered Students</h3>
+        <div id="studentList" class="student-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="simple-app.js"></script>
+</body>
+</html>
